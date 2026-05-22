@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Dashboard Keuangan</h1>
+            <p class="subtitle">Kelola keuangan Anda dengan mudah</p>
+        </header>
+
+        <!-- Form Input Transaksi -->
+        <section class="form-section">
+            <h2>Tambah Transaksi</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionType">Jenis Transaksi:</label>
+                    <select id="transactionType" required>
+                        <option value="">-- Pilih Jenis --</option>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                        <option value="saving">Investasi/Tabungan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategori:</label>
+                    <select id="category" required>
+                        <option value="">-- Pilih Kategori --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nominal">Nominal (Rp):</label>
+                    <input type="number" id="nominal" placeholder="Contoh: 5000000" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Tanggal:</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Catatan (opsional):</label>
+                    <input type="text" id="description" placeholder="Contoh: Gaji bulan Mei">
+                </div>
+
+                <button type="submit" class="btn-submit">💾 Simpan Transaksi</button>
+            </form>
+        </section>
+
+        <!-- Ringkasan Keuangan -->
+        <section class="summary-section">
+            <h2>Ringkasan Keuangan</h2>
+            <div class="summary-cards">
+                <div class="card income">
+                    <h3>Total Pemasukan</h3>
+                    <p id="totalIncome" class="amount">Rp0</p>
+                </div>
+                <div class="card expense">
+                    <h3>Total Pengeluaran</h3>
+                    <p id="totalExpense" class="amount">Rp0</p>
+                </div>
+                <div class="card saving">
+                    <h3>Total Tabungan</h3>
+                    <p id="totalSaving" class="amount">Rp0</p>
+                </div>
+                <div class="card balance">
+                    <h3>Saldo Bersih</h3>
+                    <p id="balance" class="amount">Rp0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Target -->
+        <section class="target-section">
+            <h2>Target Rp100 Juta</h2>
+            <div class="progress-container">
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="progressPercent" class="progress-text">0% • Rp0 / Rp100.000.000</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daftar Transaksi -->
+        <section class="transaction-section">
+            <div class="section-header">
+                <h2>Riwayat Transaksi</h2>
+                <button id="clearBtn" class="btn-clear">🗑️ Hapus Semua</button>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="income">Pemasukan</button>
+                <button class="filter-btn" data-filter="expense">Pengeluaran</button>
+                <button class="filter-btn" data-filter="saving">Tabungan</button>
+            </div>
+            <div id="transactionList" class="transaction-list">
+                <p class="empty-message">Tidak ada transaksi. Mulai dengan menambah transaksi baru!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
