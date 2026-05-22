@@ -2,7 +2,7 @@
 const categories = {
     income: ['Gaji', 'Bonus', 'Freelance', 'Penjualan', 'Hadiah', 'Lainnya'],
     expense: ['Makan', 'Kontrakan', 'Transport', 'Belanja', 'Hiburan', 'Kesehatan', 'Listrik', 'Internet', 'Lainnya'],
-    saving: ['Arisan Mba Reni', 'Emas', 'Tabungan Rencana', 'Tabungan Mba Reni', 'Lainnya']
+    saving: ['Arisan Mba Reni', 'Emas', 'Tabungan Rencana', 'Tabungan Mba Reni', 'Deposito', 'Saham' ,'Lainnya']
 };
 
 // Target total
